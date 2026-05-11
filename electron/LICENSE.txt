@@ -1,0 +1,8 @@
+CN Agent - Software di Monitoraggio Stampanti
+Copyright (c) 2024-2026 CN Solution. Tutti i diritti riservati.
+
+Questo software è proprietario e confidenziale.
+L'uso è consentito esclusivamente ai clienti autorizzati di CN Solution
+in conformità con i termini del contratto di servizio.
+
+È vietata la copia, distribuzione o modifica non autorizzata di questo software.

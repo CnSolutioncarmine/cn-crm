@@ -1,0 +1,1 @@
+DELETE FROM agent_instances WHERE id = 'caa70916-bbdf-49fa-9229-552fbe109396';

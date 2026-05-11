@@ -1,0 +1,1 @@
+ALTER TABLE public.invoice_lines ADD COLUMN metadata JSONB DEFAULT NULL;

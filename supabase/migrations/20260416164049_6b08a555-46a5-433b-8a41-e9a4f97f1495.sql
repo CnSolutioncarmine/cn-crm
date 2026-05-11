@@ -1,0 +1,1 @@
+ALTER TABLE public.agent_readings_history ADD COLUMN IF NOT EXISTS waste_toner integer;

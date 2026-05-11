@@ -1,0 +1,1 @@
+ALTER TABLE public.sales_commission_lines ADD COLUMN IF NOT EXISTS manual_device_type text;

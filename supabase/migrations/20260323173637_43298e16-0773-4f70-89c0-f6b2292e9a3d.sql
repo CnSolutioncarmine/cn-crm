@@ -1,0 +1,1 @@
+UPDATE ecommerce_settings SET tiktok_pixel_id = 'D70ME8RC77U0CH2O1030' WHERE company_id = 'aaf43813-6d3c-471f-abe2-eeb95dd743aa';

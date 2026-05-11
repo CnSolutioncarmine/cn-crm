@@ -1,0 +1,1 @@
+ALTER TABLE public.mps_device_cache ADD COLUMN IF NOT EXISTS color_coverage numeric(5,2);

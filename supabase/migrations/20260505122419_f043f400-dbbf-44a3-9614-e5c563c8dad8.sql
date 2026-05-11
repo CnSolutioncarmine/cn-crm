@@ -1,0 +1,1 @@
+ALTER TYPE public.activity_origin_type ADD VALUE IF NOT EXISTS 'admin_override_closure';

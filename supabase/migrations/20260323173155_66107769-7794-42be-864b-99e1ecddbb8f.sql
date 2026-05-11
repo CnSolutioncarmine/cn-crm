@@ -1,0 +1,1 @@
+UPDATE ecommerce_settings SET store_domain = 'https://www.zinconeoffice.it' WHERE company_id = 'aaf43813-6d3c-471f-abe2-eeb95dd743aa';

@@ -1,0 +1,5 @@
+INSERT INTO public.oid_registry (oid, brand, model_pattern, field_name, value_type, priority, category, command_type, description, is_active) VALUES
+('1.3.6.1.4.1.1248.1.2.2.27.1.1.16.1.1', 'epson', '*WF-C*', 'epson_wfc_unknown_pct_16', 'integer', 5, 'supplies', 'Get', 'Undocumented WF-C OID returning 0-100 value - suspected maintenance box percentage. Tracking for reverse engineering.', true),
+('1.3.6.1.4.1.1248.1.2.2.27.1.1.10.1.1', 'epson', '*WF-C*', 'epson_wfc_unknown_counter_10', 'integer', 3, 'meters', 'Get', 'Undocumented WF-C OID - probable duty cycle total counter (~307k on WF-C17590). Tracking for reverse engineering.', true),
+('1.3.6.1.4.1.1248.1.2.2.27.1.1.11.1.1', 'epson', '*WF-C*', 'epson_wfc_unknown_counter_11', 'integer', 3, 'meters', 'Get', 'Undocumented WF-C OID - probable scan/copy counter (~64k on WF-C17590). Tracking for reverse engineering.', true),
+('1.3.6.1.4.1.1248.1.2.2.27.1.1.15.1.1', 'epson', '*WF-C*', 'epson_wfc_unknown_counter_15', 'integer', 3, 'meters', 'Get', 'Undocumented WF-C OID - probable lifetime internal counter (~2.1M on WF-C17590). Tracking for reverse engineering.', true);

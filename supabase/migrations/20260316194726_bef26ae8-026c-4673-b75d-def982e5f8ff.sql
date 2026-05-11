@@ -1,0 +1,1 @@
+ALTER TABLE public.machine_models ADD COLUMN quote_description TEXT DEFAULT NULL;

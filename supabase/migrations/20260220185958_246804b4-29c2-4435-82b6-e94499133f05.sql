@@ -1,0 +1,1 @@
+ALTER TABLE public.tickets ADD COLUMN IF NOT EXISTS callout_minutes_carnet NUMERIC(8,2) DEFAULT 0;

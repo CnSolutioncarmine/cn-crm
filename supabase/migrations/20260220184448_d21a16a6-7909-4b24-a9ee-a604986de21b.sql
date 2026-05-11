@@ -1,0 +1,1 @@
+DROP TRIGGER IF EXISTS trigger_initial_carnet ON contracts;

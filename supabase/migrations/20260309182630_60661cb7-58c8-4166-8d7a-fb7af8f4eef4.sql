@@ -1,0 +1,1 @@
+ALTER TABLE public.sales_commissions ADD COLUMN notes text;

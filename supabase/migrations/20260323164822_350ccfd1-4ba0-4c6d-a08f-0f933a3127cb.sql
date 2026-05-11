@@ -1,0 +1,1 @@
+UPDATE products SET auto_publish_ecommerce = true WHERE company_id = 'aaf43813-6d3c-471f-abe2-eeb95dd743aa' AND is_active = true;

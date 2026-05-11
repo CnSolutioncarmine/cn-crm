@@ -1,0 +1,337 @@
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useCompanyContext } from "@/contexts/CompanyContext";
+import { toast } from "sonner";
+
+export type WebsiteContractType = "sviluppo_assistenza" | "solo_assistenza";
+export type WebsiteContractStatus = "bozza" | "inviato" | "firmato" | "attivo" | "scaduto" | "annullato";
+export type AssistanceType = "relax" | "top" | "relax_plus" | "advanced";
+export type AssistancePeriod = "mensile" | "annuale";
+
+export interface WebsiteContract {
+  id: string;
+  company_id: string;
+  client_id: string;
+  quote_id: string | null;
+  contract_number: string;
+  contract_type: WebsiteContractType;
+  status: WebsiteContractStatus;
+  website_price: number;
+  first_year_assistance_price: number;
+  annual_assistance_price: number;
+  hosting_annual_price: number;
+  payment_deposit_percent: number;
+  payment_mockup_percent: number;
+  payment_final_percent: number;
+  assistance_type: AssistanceType | null;
+  assistance_period: AssistancePeriod;
+  start_date: string | null;
+  end_date: string | null;
+  signed_at: string | null;
+  estimated_days: number;
+  max_days: number;
+  notes: string | null;
+  special_terms: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+  clients?: {
+    id: string;
+    company_name: string;
+    legal_address: string | null;
+    vat_number: string | null;
+    fiscal_code: string | null;
+    pec: string | null;
+    decision_maker_name: string | null;
+    decision_maker_email: string | null;
+    decision_maker_phone: string | null;
+  };
+  website_quotes?: {
+    id: string;
+    quote_number: string;
+    website_type: string;
+    package: string;
+    price: number;
+  };
+}
+
+export interface CreateWebsiteContractData {
+  client_id: string;
+  quote_id?: string;
+  contract_type?: WebsiteContractType;
+  website_price?: number;
+  first_year_assistance_price?: number;
+  annual_assistance_price?: number;
+  hosting_annual_price?: number;
+  payment_deposit_percent?: number;
+  payment_mockup_percent?: number;
+  payment_final_percent?: number;
+  assistance_type?: AssistanceType;
+  assistance_period?: AssistancePeriod;
+  start_date?: string;
+  end_date?: string;
+  estimated_days?: number;
+  max_days?: number;
+  notes?: string;
+  special_terms?: string;
+}
+
+export function useWebsiteContracts() {
+  const { currentCompany } = useCompanyContext();
+
+  return useQuery({
+    queryKey: ['website-contracts', currentCompany?.id],
+    queryFn: async () => {
+      if (!currentCompany?.id) return [];
+
+      const { data, error } = await supabase
+        .from('website_contracts')
+        .select(`
+          *,
+          clients (
+            id,
+            company_name,
+            legal_address,
+            vat_number,
+            fiscal_code,
+            pec,
+            decision_maker_name,
+            decision_maker_email,
+            decision_maker_phone
+          ),
+          website_quotes (
+            id,
+            quote_number,
+            website_type,
+            package,
+            price
+          )
+        `)
+        .eq('company_id', currentCompany.id)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      return data as WebsiteContract[];
+    },
+    enabled: !!currentCompany?.id,
+  });
+}
+
+export function useWebsiteContract(id: string | null) {
+  const { currentCompany } = useCompanyContext();
+
+  return useQuery({
+    queryKey: ['website-contract', id],
+    queryFn: async () => {
+      if (!id) return null;
+
+      const { data, error } = await supabase
+        .from('website_contracts')
+        .select(`
+          *,
+          clients (
+            id,
+            company_name,
+            legal_address,
+            vat_number,
+            fiscal_code,
+            pec,
+            decision_maker_name,
+            decision_maker_email,
+            decision_maker_phone
+          ),
+          website_quotes (
+            id,
+            quote_number,
+            website_type,
+            package,
+            price
+          )
+        `)
+        .eq('id', id)
+        .single();
+
+      if (error) throw error;
+      return data as WebsiteContract;
+    },
+    enabled: !!id && !!currentCompany?.id,
+  });
+}
+
+export function useCreateWebsiteContract() {
+  const queryClient = useQueryClient();
+  const { currentCompany } = useCompanyContext();
+
+  return useMutation({
+    mutationFn: async (data: CreateWebsiteContractData) => {
+      if (!currentCompany?.id) throw new Error('No company selected');
+
+      const { data: user } = await supabase.auth.getUser();
+
+      const { data: result, error } = await supabase
+        .from('website_contracts')
+        .insert({
+          ...data,
+          company_id: currentCompany.id,
+          contract_number: '', // Will be generated by trigger
+          created_by: user.user?.id,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+      return result;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['website-contracts', currentCompany?.id] });
+      toast.success('Contratto creato con successo');
+    },
+    onError: (error) => {
+      console.error('Error creating website contract:', error);
+      toast.error('Errore durante la creazione del contratto');
+    },
+  });
+}
+
+export function useUpdateWebsiteContract() {
+  const queryClient = useQueryClient();
+  const { currentCompany } = useCompanyContext();
+
+  return useMutation({
+    mutationFn: async ({ id, ...data }: Partial<WebsiteContract> & { id: string }) => {
+      const { data: result, error } = await supabase
+        .from('website_contracts')
+        .update(data)
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) throw error;
+      return result;
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['website-contracts', currentCompany?.id] });
+      queryClient.invalidateQueries({ queryKey: ['website-contract', variables.id] });
+      toast.success('Contratto aggiornato');
+    },
+    onError: (error) => {
+      console.error('Error updating website contract:', error);
+      toast.error('Errore durante l\'aggiornamento del contratto');
+    },
+  });
+}
+
+export function useDeleteWebsiteContract() {
+  const queryClient = useQueryClient();
+  const { currentCompany } = useCompanyContext();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase
+        .from('website_contracts')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['website-contracts', currentCompany?.id] });
+      toast.success('Contratto eliminato');
+    },
+    onError: (error) => {
+      console.error('Error deleting website contract:', error);
+      toast.error('Errore durante l\'eliminazione del contratto');
+    },
+  });
+}
+
+export function useSignWebsiteContract() {
+  const queryClient = useQueryClient();
+  const { currentCompany } = useCompanyContext();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { data: result, error } = await supabase
+        .from('website_contracts')
+        .update({
+          status: 'firmato',
+          signed_at: new Date().toISOString(),
+        })
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) throw error;
+      return result;
+    },
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: ['website-contracts', currentCompany?.id] });
+      queryClient.invalidateQueries({ queryKey: ['website-contract', id] });
+      toast.success('Contratto firmato');
+    },
+    onError: (error) => {
+      console.error('Error signing contract:', error);
+      toast.error('Errore durante la firma del contratto');
+    },
+  });
+}
+
+export function useActivateWebsiteContract() {
+  const queryClient = useQueryClient();
+  const { currentCompany } = useCompanyContext();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { data: result, error } = await supabase
+        .from('website_contracts')
+        .update({
+          status: 'attivo',
+          start_date: new Date().toISOString().split('T')[0],
+        })
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) throw error;
+      return result;
+    },
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: ['website-contracts', currentCompany?.id] });
+      queryClient.invalidateQueries({ queryKey: ['website-contract', id] });
+      toast.success('Contratto attivato');
+    },
+    onError: (error) => {
+      console.error('Error activating contract:', error);
+      toast.error('Errore durante l\'attivazione del contratto');
+    },
+  });
+}
+
+// Assistance type labels
+export const ASSISTANCE_TYPE_CONFIG: Record<AssistanceType, { label: string; description: string }> = {
+  relax: {
+    label: 'Assistenza Relax',
+    description: 'Gestione base, pronto soccorso, sicurezza 24/7, backup, report mensile'
+  },
+  top: {
+    label: 'Assistenza Top',
+    description: 'Include tutto Relax + modifiche illimitate, ottimizzazione velocità'
+  },
+  relax_plus: {
+    label: 'Assistenza Relax+',
+    description: 'Per siti avanzati: supporto funzionalità avanzate, test staging'
+  },
+  advanced: {
+    label: 'Assistenza Advanced',
+    description: 'Per siti avanzati: tutto Relax+ + modifiche illimitate, ottimizzazione'
+  },
+};
+
+export const CONTRACT_STATUS_CONFIG: Record<WebsiteContractStatus, { label: string; color: string }> = {
+  bozza: { label: 'Bozza', color: 'bg-muted text-muted-foreground' },
+  inviato: { label: 'Inviato', color: 'bg-amber-100 text-amber-700' },
+  firmato: { label: 'Firmato', color: 'bg-blue-100 text-blue-700' },
+  attivo: { label: 'Attivo', color: 'bg-emerald-100 text-emerald-700' },
+  scaduto: { label: 'Scaduto', color: 'bg-orange-100 text-orange-700' },
+  annullato: { label: 'Annullato', color: 'bg-red-100 text-red-700' },
+};

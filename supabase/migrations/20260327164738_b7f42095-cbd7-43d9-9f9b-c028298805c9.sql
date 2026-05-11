@@ -1,0 +1,1 @@
+ALTER TABLE public.commission_line_services ADD COLUMN is_gift boolean NOT NULL DEFAULT false;

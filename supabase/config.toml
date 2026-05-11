@@ -1,0 +1,236 @@
+project_id = "rfkvdqxtgozshtmypwis"
+
+[functions.mps-monitor]
+verify_jwt = false
+
+[functions.agent-printer-credentials]
+verify_jwt = false
+
+[functions.mps-check-alerts]
+verify_jwt = false
+
+[functions.search-product-image]
+verify_jwt = false
+
+[functions.generate-product-info]
+verify_jwt = false
+
+[functions.generate-product-documents]
+verify_jwt = false
+
+[functions.execute-automations]
+verify_jwt = false
+
+[functions.send-signature-otp]
+verify_jwt = false
+
+[functions.send-signature-otp-whatsapp]
+verify_jwt = false
+
+[functions.classify-ticket]
+verify_jwt = false
+
+[functions.monitor-sla]
+verify_jwt = false
+
+[functions.apply-routing-rules]
+verify_jwt = false
+
+[functions.contextualize-ticket]
+verify_jwt = false
+
+[functions.extract-manual-content]
+verify_jwt = false
+
+[functions.ticket-assistant]
+verify_jwt = false
+
+[functions.customer-support-ai]
+verify_jwt = false
+
+[functions.send-employee-invitation]
+verify_jwt = false
+
+[functions.accept-employee-invitation]
+verify_jwt = false
+
+[functions.send-ticket-notification]
+verify_jwt = false
+
+[functions.send-push-notification]
+verify_jwt = false
+
+[functions.send-native-push]
+verify_jwt = false
+
+[functions.import-tickets-for-learning]
+verify_jwt = false
+
+[functions.internal-ai-assistant]
+verify_jwt = false
+
+[functions.twilio-video-token]
+verify_jwt = false
+
+[functions.whatsapp-customer-webhook]
+verify_jwt = false
+
+[functions.generate-customer-report]
+verify_jwt = false
+
+[functions.predictive-maintenance]
+verify_jwt = false
+
+[functions.contract-renewal-automation]
+verify_jwt = false
+
+[functions.ftp-sync-products]
+verify_jwt = false
+
+[functions.ftp-sync-assets]
+verify_jwt = false
+
+[functions.ecommerce-catalog]
+verify_jwt = false
+
+[functions.ecommerce-shipping]
+verify_jwt = false
+
+[functions.ecommerce-checkout]
+verify_jwt = false
+
+[functions.ecommerce-verify-payment]
+verify_jwt = false
+
+[functions.competitor-price-research]
+verify_jwt = false
+
+[functions.scheduled-pricing-update]
+verify_jwt = false
+
+[functions.seo-enhance-product]
+verify_jwt = false
+
+
+[functions.generate-tiered-pricing]
+verify_jwt = false
+
+[functions.ecommerce-customer-profile]
+verify_jwt = false
+
+[functions.cleanup-audit-logs]
+verify_jwt = false
+
+[functions.send-close-ticket-otp]
+verify_jwt = false
+
+[functions.verify-close-ticket-otp]
+verify_jwt = false
+
+[functions.validate-resolution]
+verify_jwt = false
+
+[functions.serve-manual-html]
+verify_jwt = false
+
+[functions.extract-zip-to-storage]
+verify_jwt = false
+
+[functions.create-portal-credentials]
+verify_jwt = false
+
+[functions.classify-ticket-billing]
+verify_jwt = false
+
+[functions.generate-commission-upload-token]
+verify_jwt = false
+
+[functions.send-commission-otp]
+verify_jwt = false
+
+[functions.verify-commission-otp]
+verify_jwt = false
+
+[functions.send-commission-email]
+verify_jwt = false
+
+[functions.send-commission-upload-link]
+verify_jwt = false
+
+[functions.generate-commission-sign-token]
+verify_jwt = false
+
+[functions.send-commission-sign-link]
+verify_jwt = false
+
+[functions.verizon-connect-proxy]
+verify_jwt = false
+
+[functions.extract-specs-from-pdf]
+verify_jwt = false
+
+[functions.acronis-proxy]
+verify_jwt = false
+
+[functions.sync-erp]
+verify_jwt = false
+
+[functions.agent-data-ingest]
+verify_jwt = false
+
+[functions.send-installation-detected-email]
+verify_jwt = false
+
+[functions.check-pending-deliveries]
+verify_jwt = false
+
+[functions.link-ddt-to-delivery]
+verify_jwt = false
+
+[functions.agent-health-score]
+verify_jwt = false
+
+[functions.detect-device-changes]
+verify_jwt = false
+
+[functions.quarantine-ghost-printers]
+verify_jwt = false
+
+[functions.agent-remote-commands]
+verify_jwt = false
+
+[functions.agent-log-stream]
+verify_jwt = false
+
+[functions.printer-config-backup]
+verify_jwt = false
+
+[functions.agent-whitelist]
+verify_jwt = false
+
+[functions.agent-update-check]
+verify_jwt = false
+
+[functions.agent-rollout-controller]
+verify_jwt = false
+
+[functions.agent-publish-from-github]
+verify_jwt = false
+
+[functions.intelligence-analyze]
+verify_jwt = false
+
+[functions.cross-client-benchmarks]
+verify_jwt = false
+
+[functions.printer-qr-resolve]
+verify_jwt = false
+
+[functions.printer-qr-create-ticket]
+verify_jwt = false
+
+[functions.printer-qr-upload-url]
+verify_jwt = false
+
+[functions.printer-qr-ai-suggest]
+verify_jwt = false

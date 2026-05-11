@@ -1,0 +1,2 @@
+ALTER TABLE public.sales_commissions ADD COLUMN IF NOT EXISTS sedi_operative jsonb DEFAULT '[]'::jsonb;
+ALTER TABLE public.rental_quotes ADD COLUMN IF NOT EXISTS sedi_operative jsonb DEFAULT '[]'::jsonb;

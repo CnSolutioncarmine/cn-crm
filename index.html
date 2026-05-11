@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>CN SOLUTION - CRM Enterprise</title>
+    <meta name="description" content="CN SOLUTION SRL - One Partner. Every Solution. Sistema CRM e HR aziendale." />
+    <meta name="author" content="CN SOLUTION SRL" />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/logo-cn-solution.png" />
+    <link rel="mask-icon" href="/logo-cn-solution.png" color="#0b457f" />
+    
+    <!-- PWA -->
+    <meta name="theme-color" content="#0b457f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CN CRM" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="CN CRM" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="CN SOLUTION - CRM Enterprise" />
+    <meta property="og:description" content="CN SOLUTION SRL - One Partner. Every Solution. Sistema CRM e HR aziendale." />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <!-- Prevent zoom on input focus for iOS -->
+    <style>
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Polyfill for simple-peer (requires global) -->
+    <script>
+      window.global = window;
+    </script>
+    
+    <div id="root"></div>
+
+    <!--
+      Cleanup di vecchi service worker / cache PWA che servivano shell stale
+      causando 404 persistenti sui telefoni. Registriamo brevemente il
+      kill-switch SW (/sw.js) così che, su client che già avevano un SW
+      attivo, l'activate handler svuoti le cache, ricarichi i tab e si
+      auto-disinstalli. Su client puliti l'effetto netto è zero.
+    -->
+    <script>
+      (function () {
+        try {
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker
+              .getRegistrations()
+              .then(function (regs) {
+                if (!regs || regs.length === 0) return;
+                // C'è un SW attivo: installa il kill-switch per pulizia
+                navigator.serviceWorker
+                  .register('/sw.js')
+                  .catch(function () {});
+              })
+              .catch(function () {});
+          }
+          if ('caches' in window) {
+            caches.keys().then(function (keys) {
+              keys.forEach(function (k) {
+                if (
+                  k.indexOf('workbox') !== -1 ||
+                  k.indexOf('api-cache') !== -1 ||
+                  k.indexOf('images-cache') !== -1 ||
+                  k.indexOf('google-fonts') !== -1
+                ) {
+                  caches.delete(k);
+                }
+              });
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

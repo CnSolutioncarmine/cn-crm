@@ -1,0 +1,1 @@
+ALTER TABLE public.contracts ADD COLUMN bank_received_amount NUMERIC(12,2) DEFAULT NULL;

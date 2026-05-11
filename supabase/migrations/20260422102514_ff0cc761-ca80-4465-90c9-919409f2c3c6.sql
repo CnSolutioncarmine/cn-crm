@@ -1,0 +1,1 @@
+ALTER TYPE reading_source ADD VALUE IF NOT EXISTS 'cn_agent';

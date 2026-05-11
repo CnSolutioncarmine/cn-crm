@@ -1,0 +1,1 @@
+UPDATE agent_instances SET config = jsonb_set(COALESCE(config::jsonb, '{}'::jsonb), '{mqtt}', '{"enabled": true, "broker_url": "b87c0007f2564c379133aa3580c51b4e.s1.eu.hivemq.cloud", "broker_port": 8883, "username": "cnsolution", "password": "Cz180298!", "use_tls": true, "qos": 1, "keep_alive_seconds": 60}'::jsonb) WHERE id = 'f9e687d2-3e68-4e31-b6d3-7007e0f55d47'

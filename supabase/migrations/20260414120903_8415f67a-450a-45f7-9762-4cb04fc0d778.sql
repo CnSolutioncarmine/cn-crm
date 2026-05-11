@@ -1,0 +1,1 @@
+CREATE POLICY "Anon can read oid_registry" ON public.oid_registry FOR SELECT TO anon USING (true);

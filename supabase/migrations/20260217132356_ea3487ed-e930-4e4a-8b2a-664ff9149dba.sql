@@ -1,0 +1,1 @@
+ALTER TABLE public.ecommerce_order_items ADD COLUMN IF NOT EXISTS purchase_price numeric(12,2) DEFAULT 0;

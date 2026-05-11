@@ -1,0 +1,1 @@
+ALTER VIEW public.pricing_analytics_summary SET (security_invoker = on);

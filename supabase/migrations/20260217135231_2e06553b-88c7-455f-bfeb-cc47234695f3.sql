@@ -1,0 +1,1 @@
+ALTER TABLE public.ecommerce_orders ADD COLUMN shipping_gifted boolean NOT NULL DEFAULT false;

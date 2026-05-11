@@ -1,0 +1,1 @@
+ALTER TABLE public.copy_billing_rows ADD COLUMN is_estimated boolean DEFAULT false;

@@ -1,0 +1,1 @@
+ALTER TABLE public.contract_groups ADD COLUMN top_up numeric DEFAULT 0;

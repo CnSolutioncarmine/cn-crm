@@ -1,0 +1,119 @@
+name: Release CN Agent
+
+# Si attiva quando si pusha un tag tipo: agent-v4.5.1
+on:
+  push:
+    tags:
+      - 'agent-v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versione (es. 4.5.1)'
+        required: true
+      channel:
+        description: 'Canale di pubblicazione'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - beta
+          - stable
+      release_notes:
+        description: 'Note di rilascio'
+        required: false
+        default: ''
+
+env:
+  SUPABASE_URL: https://rfkvdqxtgozshtmypwis.supabase.co
+
+jobs:
+  build-and-publish:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Determine version & channel
+        id: meta
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            VERSION="${{ github.event.inputs.version }}"
+            CHANNEL="${{ github.event.inputs.channel }}"
+            NOTES="${{ github.event.inputs.release_notes }}"
+          else
+            TAG="${GITHUB_REF#refs/tags/}"
+            VERSION="${TAG#agent-v}"
+            CHANNEL="dev"
+            NOTES="Release $TAG"
+          fi
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "channel=$CHANNEL" >> $GITHUB_OUTPUT
+          echo "notes=$NOTES" >> $GITHUB_OUTPUT
+          echo "📦 Building version $VERSION for channel $CHANNEL"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: electron/package-lock.json
+
+      - name: Install dependencies
+        working-directory: electron
+        run: npm ci
+
+      - name: Build electron app + NSIS installer
+        working-directory: electron
+        env:
+          AGENT_VERSION: ${{ steps.meta.outputs.version }}
+        run: npm run build
+
+      - name: Locate installer
+        id: installer
+        shell: bash
+        working-directory: electron
+        run: |
+          INSTALLER=$(find release dist -type f -name "*.exe" 2>/dev/null | head -n1)
+          if [ -z "$INSTALLER" ]; then
+            echo "❌ Nessun .exe trovato"
+            ls -la release/ dist/ 2>/dev/null || true
+            exit 1
+          fi
+          FILENAME="cn-agent-${{ steps.meta.outputs.version }}-setup.exe"
+          cp "$INSTALLER" "../$FILENAME"
+          SHA256=$(sha256sum "../$FILENAME" | awk '{print $1}')
+          SIZE=$(stat -c%s "../$FILENAME" 2>/dev/null || stat -f%z "../$FILENAME")
+          echo "filename=$FILENAME" >> $GITHUB_OUTPUT
+          echo "sha256=$SHA256" >> $GITHUB_OUTPUT
+          echo "size=$SIZE" >> $GITHUB_OUTPUT
+          echo "✅ Installer: $FILENAME ($SIZE bytes, sha256: $SHA256)"
+
+      - name: Publish release (upload + register)
+        shell: bash
+        env:
+          GITHUB_RELEASE_TOKEN: ${{ secrets.LOVABLE_PUBLISH_TOKEN }}
+        run: |
+          echo "📤 Uploading ${{ steps.installer.outputs.filename }} to backend..."
+          HTTP_CODE=$(curl -s -o /tmp/publish-resp.json -w "%{http_code}" \
+            -X POST "${SUPABASE_URL}/functions/v1/agent-publish-from-github" \
+            -H "Content-Type: application/octet-stream" \
+            -H "x-github-token: $GITHUB_RELEASE_TOKEN" \
+            -H "x-agent-version: ${{ steps.meta.outputs.version }}" \
+            -H "x-agent-channel: ${{ steps.meta.outputs.channel }}" \
+            -H "x-agent-filename: ${{ steps.installer.outputs.filename }}" \
+            -H "x-agent-sha256: ${{ steps.installer.outputs.sha256 }}" \
+            -H "x-agent-release-notes: ${{ steps.meta.outputs.notes }}" \
+            --data-binary "@${{ steps.installer.outputs.filename }}" \
+            --max-time 600)
+
+          cat /tmp/publish-resp.json
+          echo ""
+          if [[ "$HTTP_CODE" != "200" ]]; then
+            echo "❌ Publish failed: HTTP $HTTP_CODE"
+            exit 1
+          fi
+          echo "🚀 Release ${{ steps.meta.outputs.version }} pubblicata su canale ${{ steps.meta.outputs.channel }}"

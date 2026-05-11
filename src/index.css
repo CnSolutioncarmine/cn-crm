@@ -1,0 +1,453 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* CN SOLUTION Brand Colors - Primary: #0b457f */
+    --background: 210 20% 98%;
+    --foreground: 210 50% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 50% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 50% 10%;
+
+    /* CN SOLUTION Blue: #0b457f = hsl(211, 84%, 27%) */
+    --primary: 211 84% 27%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Accent - lighter blue */
+    --secondary: 211 70% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 210 20% 45%;
+
+    --accent: 211 50% 92%;
+    --accent-foreground: 211 84% 27%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 211 84% 27%;
+
+    --radius: 0.625rem;
+
+    /* Semantic colors for CRM */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 210 50% 10%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    /* Status colors */
+    --status-lead: 280 60% 55%;
+    --status-prospect: 199 89% 48%;
+    --status-active: 142 71% 45%;
+    --status-suspended: 38 92% 50%;
+    --status-ceased: 0 0% 55%;
+
+    /* Sidebar - CN SOLUTION brand */
+    --sidebar-background: 211 84% 22%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 211 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 211 70% 32%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 211 60% 30%;
+    --sidebar-ring: 211 70% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(211 84% 27%), hsl(211 70% 40%));
+    --gradient-accent: linear-gradient(135deg, hsl(211 70% 45%), hsl(211 60% 55%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 20% 98%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(211 84% 27% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(211 84% 27% / 0.08), 0 2px 4px -2px hsl(211 84% 27% / 0.04);
+    --shadow-lg: 0 10px 15px -3px hsl(211 84% 27% / 0.1), 0 4px 6px -4px hsl(211 84% 27% / 0.05);
+    --shadow-glow: 0 0 20px hsl(211 70% 50% / 0.3);
+  }
+
+  .dark {
+    --background: 211 50% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 211 40% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 211 40% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 211 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 211 50% 35%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 211 30% 18%;
+    --muted-foreground: 210 20% 60%;
+
+    --accent: 211 30% 20%;
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 211 30% 20%;
+    --input: 211 30% 20%;
+    --ring: 211 70% 50%;
+
+    --sidebar-background: 211 50% 6%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 211 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 211 40% 15%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 211 30% 15%;
+    --sidebar-ring: 211 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    min-height: 100dvh;
+    min-height: 100vh; /* fallback */
+  }
+
+  html {
+    min-height: 100dvh;
+    min-height: 100vh; /* fallback */
+  }
+
+  #root {
+    min-height: 100dvh;
+    min-height: 100vh; /* fallback */
+  }
+
+  /* Sun Mode: tema ad alto contrasto per uso al sole (app tecnico) */
+  .sun-mode {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --primary: 211 100% 25%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 15%;
+    --border: 0 0% 30%;
+    --input: 0 0% 30%;
+    --destructive: 0 100% 38%;
+    --destructive-foreground: 0 0% 100%;
+  }
+  .sun-mode * {
+    text-shadow: none !important;
+  }
+  .sun-mode button,
+  .sun-mode [role="button"] {
+    font-weight: 700 !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  /* Improved touch targets for mobile */
+  button, a, [role="button"] {
+    @apply touch-manipulation;
+  }
+
+  /* Prevent zoom on input focus on iOS */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  @media (min-width: 768px) {
+    input, select, textarea {
+      font-size: inherit !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-accent {
+    background-image: var(--gradient-accent);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  /* Safe area utilities for mobile devices */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .safe-area-left {
+    padding-left: env(safe-area-inset-left);
+  }
+  
+  .safe-area-right {
+    padding-right: env(safe-area-inset-right);
+  }
+  
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Mobile-specific utilities */
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  .mobile-card {
+    @apply bg-card rounded-xl p-4 shadow-sm border border-border;
+  }
+
+  .mobile-list-item {
+    @apply flex items-center gap-3 p-4 -mx-4 hover:bg-muted/50 active:bg-muted transition-colors;
+  }
+
+  /* Hide scrollbar on mobile for cleaner look */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Pull to refresh indicator area */
+  .pull-refresh-area {
+    overscroll-behavior-y: contain;
+  }
+
+  /* Bottom sheet safe area */
+  .bottom-sheet-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+  }
+
+  /* Swipe card utilities */
+  .swipe-card {
+    touch-action: pan-y;
+    will-change: transform;
+  }
+
+  .swipe-card-swiping {
+    user-select: none;
+  }
+
+  /* Pull indicator */
+  .pull-indicator {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+/* Custom scrollbar - only on desktop */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+/* Mobile-specific overrides */
+@media (max-width: 767px) {
+  /* Full-width cards on mobile */
+  .container {
+    @apply px-4;
+  }
+
+  /* Larger touch targets on mobile */
+  .btn-mobile {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Better spacing for mobile forms */
+  .form-mobile .form-group {
+    @apply space-y-3;
+  }
+
+  /* Horizontal scroll containers */
+  .mobile-scroll-x {
+    @apply flex overflow-x-auto gap-3 -mx-4 px-4 pb-2 hide-scrollbar;
+    scroll-snap-type: x mandatory;
+  }
+
+  .mobile-scroll-x > * {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+}
+
+/* ============================================================
+   TECNICO APP — Skin "bold & high-contrast"
+   Scopata a .tecnico-app applicata su <TecnicoLayout>.
+   Aumenta peso testi, contrasto, definizione bordi e badge.
+   ============================================================ */
+.tecnico-app {
+  /* Override del muted-foreground SOLO dentro l'app tecnico:
+     più scuro in light, più chiaro in dark → +contrasto leggibilità */
+  --muted-foreground: 220 13% 32%;
+}
+.dark .tecnico-app {
+  --muted-foreground: 215 16% 72%;
+}
+
+/* Tipografia: +peso di base per gerarchia più marcata */
+.tecnico-app {
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+.tecnico-app p,
+.tecnico-app span,
+.tecnico-app div {
+  letter-spacing: -0.005em;
+}
+.tecnico-app h1,
+.tecnico-app h2,
+.tecnico-app h3,
+.tecnico-app h4 {
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+/* Promuove i testi piccoli "anonimi" a un peso più leggibile */
+.tecnico-app .text-xs:not(.font-mono):not(.font-bold):not(.font-semibold) {
+  font-weight: 500;
+}
+.tecnico-app .text-sm:not(.font-mono):not(.font-bold):not(.font-semibold) {
+  font-weight: 500;
+}
+.tecnico-app .text-base:not(.font-mono):not(.font-bold):not(.font-semibold) {
+  font-weight: 600;
+}
+.tecnico-app .text-lg:not(.font-mono) {
+  font-weight: 700;
+}
+.tecnico-app .text-xl:not(.font-mono) {
+  font-weight: 700;
+}
+
+/* Card: bordo più definito + ombra più presente per separazione visiva */
+.tecnico-app [data-slot="card"],
+.tecnico-app .rounded-lg.border,
+.tecnico-app .rounded-xl.border {
+  border-color: hsl(var(--border) / 0.9);
+  box-shadow: 0 1px 2px 0 hsl(var(--foreground) / 0.04),
+              0 1px 3px 0 hsl(var(--foreground) / 0.06);
+}
+
+/* Badge: stroke più marcato e font semibold per leggibilità a colpo d'occhio */
+.tecnico-app [data-slot="badge"] {
+  font-weight: 600;
+  border-width: 1.5px;
+}
+
+/* Icone Lucide: tratto più spesso = più presenza visiva */
+.tecnico-app svg[stroke="currentColor"] {
+  stroke-width: 2.25;
+}
+
+/* Bottoni: testo più marcato */
+.tecnico-app button {
+  font-weight: 600;
+}
+
+/* Tabs: voce attiva più evidente */
+.tecnico-app [role="tab"][data-state="active"] {
+  font-weight: 700;
+}
+
+/* Link e elementi cliccabili nei meta dei ticket: più contrasto */
+.tecnico-app .text-muted-foreground {
+  color: hsl(var(--muted-foreground));
+}

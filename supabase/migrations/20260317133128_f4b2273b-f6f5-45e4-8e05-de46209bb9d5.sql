@@ -1,0 +1,2 @@
+ALTER TABLE public.rental_quote_services DROP CONSTRAINT rental_quote_services_quote_id_service_id_key;
+ALTER TABLE public.rental_quote_services ADD CONSTRAINT rental_quote_services_quote_id_service_id_line_index_key UNIQUE (quote_id, service_id, line_index);

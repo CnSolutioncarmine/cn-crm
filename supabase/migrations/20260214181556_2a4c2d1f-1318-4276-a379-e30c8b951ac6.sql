@@ -1,0 +1,1 @@
+ALTER TABLE public.mps_device_cache ADD COLUMN IF NOT EXISTS page_coverage numeric(5,2) DEFAULT NULL;

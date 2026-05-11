@@ -1,0 +1,1 @@
+UPDATE public.agent_instances SET hmac_secret = NULL WHERE id = '57eba1af-9459-4d2c-ae2e-86dc22e6b2ea';

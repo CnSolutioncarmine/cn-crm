@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CN Agent — Console Locale</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f172a'/%3E%3Cpath d='M16 22h32v20H16z' fill='none' stroke='%2334d399' stroke-width='3'/%3E%3Cpath d='M22 28h20M22 34h14' stroke='%2334d399' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+<header class="hdr">
+  <div class="brand">
+    <img src="/static/logo.png" alt="CN Solution" class="brand-logo" />
+    <div>
+      <div class="title">CN Agent</div>
+      <div class="subtitle">Console locale — modalità servizio</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <span id="badge-status" class="badge muted">connessione…</span>
+    <span id="badge-version" class="badge ghost">—</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel" id="panel-activate" hidden>
+    <h2>Attivazione</h2>
+    <p class="hint">Inserisci il codice di attivazione a 8 caratteri generato dall'amministratore nel CRM.</p>
+    <form id="form-activate" autocomplete="off">
+      <input id="inp-code" name="code" placeholder="XXXX-XXXX" maxlength="20" spellcheck="false" required />
+      <button type="submit" id="btn-activate">Attiva</button>
+    </form>
+    <div id="activate-msg" class="msg" role="status"></div>
+  </section>
+
+  <section class="panel" id="panel-status">
+    <h2>Stato</h2>
+    <dl class="kv">
+      <dt>Agent ID</dt><dd id="st-agent-id">—</dd>
+      <dt>Azienda</dt><dd id="st-company">—</dd>
+      <dt>Connesso</dt><dd id="st-connected">—</dd>
+      <dt>Versione</dt><dd id="st-version">—</dd>
+      <dt>Modalità</dt><dd id="st-mode">headless</dd>
+      <dt>Uptime</dt><dd id="st-uptime">—</dd>
+      <dt>RAM</dt><dd id="st-ram">—</dd>
+      <dt>Dispositivi noti</dt><dd id="st-devices">—</dd>
+      <dt>In scansione</dt><dd id="st-scanning">—</dd>
+    </dl>
+    <div class="row">
+      <button id="btn-scan-full">Scansione completa</button>
+      <button id="btn-scan-inc" class="secondary">Scansione incrementale</button>
+      <button id="btn-restart" class="warn" title="Termina il processo dell'agent. Se è supervisato (servizio/task) verrà rilanciato automaticamente, altrimenti dovrai riavviarlo manualmente.">Riavvia agent</button>
+      <button id="btn-logout" class="danger">Disconnetti</button>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-supervisor">
+    <h2>Supervisione</h2>
+    <dl class="kv">
+      <dt>Servizio Windows</dt><dd id="sv-installed">—</dd>
+      <dt>Stato servizio</dt><dd id="sv-state">—</dd>
+      <dt>PID gestito</dt><dd id="sv-managed-pid">—</dd>
+      <dt>PID corrente</dt><dd id="sv-current-pid">—</dd>
+      <dt>Riavvio automatico</dt><dd id="sv-supervised">—</dd>
+      <dt>Ultimo riavvio</dt><dd id="sv-last-restart">—</dd>
+      <dt>PID precedente</dt><dd id="sv-prev-pid">—</dd>
+      <dt>Richiesto da</dt><dd id="sv-req-by">—</dd>
+    </dl>
+    <div id="sv-notes" class="msg" role="status"></div>
+  </section>
+
+  <section class="panel full" id="panel-devices">
+    <h2>Dispositivi rilevati</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>IP</th><th>Modello</th><th>Seriale</th><th>Ultimo contatto</th></tr></thead>
+        <tbody id="dev-body"><tr><td colspan="4" class="empty">Nessuna scansione eseguita.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel full" id="panel-logs">
+    <h2>Log recenti</h2>
+    <pre id="logs" aria-live="polite"></pre>
+  </section>
+</main>
+
+<footer class="ft">
+  <span>CN Agent Headless · binding <code>127.0.0.1:17001</code></span>
+  <a href="#" id="lnk-refresh">Aggiorna</a>
+</footer>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>

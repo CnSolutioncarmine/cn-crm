@@ -1,0 +1,130 @@
+{
+  "name": "CRM CN Solution - Tecnico Mobile",
+  "short_name": "Tecnico",
+  "description": "App mobile per tecnici - Gestione ticket, interventi e manutenzioni",
+  "start_url": "/tecnico",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "orientation": "any",
+  "scope": "/",
+  "lang": "it",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/logo-cn-solution.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-cn-solution.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-cn-solution.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/logo-cn-solution.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-wide.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Dashboard Tecnico"
+    },
+    {
+      "src": "/screenshot-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Lista Ticket Mobile"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nuovo Ticket",
+      "short_name": "Nuovo",
+      "description": "Crea un nuovo ticket di assistenza",
+      "url": "/tecnico?action=new-ticket",
+      "icons": [{ "src": "/icons/shortcut-ticket.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Scansiona QR",
+      "short_name": "QR Scan",
+      "description": "Scansiona codice QR macchina",
+      "url": "/tecnico?action=scan-qr",
+      "icons": [{ "src": "/icons/shortcut-qr.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "I Miei Ticket",
+      "short_name": "Ticket",
+      "description": "Visualizza i tuoi ticket assegnati",
+      "url": "/tecnico?tab=tickets",
+      "icons": [{ "src": "/icons/shortcut-list.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Calendario",
+      "short_name": "Calendario",
+      "description": "Visualizza il calendario interventi",
+      "url": "/tecnico?tab=calendar",
+      "icons": [{ "src": "/icons/shortcut-calendar.svg", "sizes": "96x96" }]
+    }
+  ],
+  "share_target": {
+    "action": "/tecnico/share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "media",
+          "accept": ["image/*", "application/pdf"]
+        }
+      ]
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+ticket",
+      "url": "/tecnico/ticket/%s"
+    },
+    {
+      "protocol": "web+machine",
+      "url": "/tecnico/machine/%s"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/tecnico/open-file",
+      "accept": {
+        "image/*": [".jpg", ".jpeg", ".png", ".gif", ".webp"],
+        "application/pdf": [".pdf"]
+      }
+    }
+  ],
+  "handle_links": "preferred",
+  "launch_handler": {
+    "client_mode": ["focus-existing", "auto"]
+  },
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "related_applications": [],
+  "prefer_related_applications": false
+}
